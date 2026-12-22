@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wisen-usagecheck"
+description = "Validate AI token usage with confidence: offline checks for OpenAI and Anthropic usage metadata."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Kannan Wisen (Kannan Subash)" },
+    { name = "Gym Prathap" },
+]
+maintainers = [{ name = "Wisen IT Solutions, Chennai, India", email = "info@wisenitsolutions.com" }]
+keywords = [
+    "llm", "token-usage", "openai", "anthropic", "claude", "prompt-caching",
+    "reasoning-tokens", "validation", "normalization",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://pythontrainingcourses.com"
+"ChatGPT Code Developer Training" = "https://pythontrainingcourses.com/ai-tools/chatgpt-developer-training/"
+"Claude Certified Dev Training" = "https://pythontrainingcourses.com/ai-tools/claude-certified-developer-training/"
+
+[project.scripts]
+wisen-usagecheck = "wisen_usagecheck.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov"]
+dev = ["wisen-usagecheck[test]", "build", "mypy", "ruff", "twine"]
+
+[tool.setuptools.dynamic]
+version = { attr = "wisen_usagecheck.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wisen_usagecheck = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["wisen_usagecheck"]
+branch = true
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
