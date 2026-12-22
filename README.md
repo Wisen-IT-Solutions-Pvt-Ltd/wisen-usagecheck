@@ -2,6 +2,8 @@
 
 Validate AI token usage with confidence.
 
+[wisen-usagecheck on PyPI](https://pypi.org/project/wisen-usagecheck/)
+
 `wisen-usagecheck` checks the token-usage metadata returned by the OpenAI Responses API and the
 Anthropic Messages API. It finds contradictions, converts both formats to the same fields, and
 adds up usage across providers. It works offline, needs no API key and has no runtime
